@@ -1,0 +1,11 @@
+ CREATE DATABASE Happy;
+ USE Happy;
+ CREATE TABLE ANGRY(
+ emp_id INT PRIMARY KEY,
+ emp_name VARCHAR(56),
+ city VARCHAR(89) DEFAULT 'Chennai'
+ );
+ INSERT INTO ANGRY
+ (emp_id,emp_name)
+ VALUES(101,'KOTESH');
+ select *from ANGRY;

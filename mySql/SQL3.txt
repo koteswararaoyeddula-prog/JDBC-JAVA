@@ -1,0 +1,19 @@
+ CREATE DATABASE USER;
+ USE USER;
+  CREATE TABLE Person(
+  person_id INT PRIMARY KEY,
+  name VARCHAR(50)
+  );
+   CREATE TABLE Passport(
+   passport_id INT PRIMARY KEY,
+  passport_number VARCHAR(20),
+  person_id INT UNIQUE,
+  FOREIGN KEY (person_id)
+  REFERENCES Person(person_id)
+  );
+ INSERT INTO Person VALUES(1, 'Koteswararao'),
+ 						  (2, 'Aravind');
+ INSERT INTO Passport VALUES(101,'IND12345', 1),
+                      (102,'IND67890',2);
+ select*from Passport;
+

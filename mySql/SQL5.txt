@@ -1,0 +1,11 @@
+ CREATE DATABASE Happy;
+  USE Happy;
+  CREATE TABLE Student4 (
+ student_id INT,
+  name VARCHAR(89) NOT NULL,
+  age int);
+  INSERT INTO Student4
+  VALUES(101, 'Rahul', 23);
+  INSERT INTO student4
+  VALUES(102, NULL, 22);
+  select *from Student4;
