@@ -33,25 +33,42 @@ CREATE TABLE Department(
      (108, 'Ananya', 95000, 32, 1, 102, 'Bangalore'),
      (109, 'Ravi', 50000, 27,  5, NULL, 'Delhi'),
      (110, 'Divya', 70000, 28, 5, 109, 'Delhi');
+     
 
 SELECT dept_id, COUNT(*) AS total_employees
 FROM Employee 
 GROUP BY dept_id;
+
+
 SELECT dept_id, COUNT(*) AS total_employees
 FROM Employee
 GROUP BY dept_id
 HAVING COUNT(*)>2;
+
+
 SELECT * FROM Employee ORDER BY salary DESC;
+
+
 SELECT * FROM Employee ORDER BY salary ASC;
+
+
 SELECT DISTINCT city FROM Employee;
+
+
 SELECT emp_name,salary,
 CASE 
   WHEN salary >= 80000 THEN 'High Salary'
   WHEN salary >= 50000 THEN 'Medium Salary'
   ELSE 'Low Salary'
   END AS salary_category FROM Employee;
+
+  
 SELECT emp_name,salary FROM Employee ORDER BY salary DESC LIMIT 3; 
+
+
 SELECT emp_name,salary FROM Employee ORDER BY salary ASC LIMIT 3; 
+
+
 SELECT 
    COUNT(*) AS total_employee,
    SUM(salary) AS total_salary,
@@ -59,16 +76,22 @@ SELECT
    MAX(salary) AS highest_salary,
    MIN(salary) AS lowest_salary
    FROM Employee;
+
+   
 SELECT
    emp_name,
    salary,
    ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num
    FROM Employee;
+
+   
 SELECT 
     emp_name,
     salary,
     RANK()OVER (ORDER BY salary ASC) AS salary_rank
     FROM Employee;
+
+    
  SELECT
     emp_name,
     dept_id,
@@ -78,6 +101,8 @@ SELECT
     ORDER BY salary DESC
     ) AS dept_rank
     FROM Employee;
+
+    
 SELECT
     e.emp_id,
     e.emp_name,
@@ -85,9 +110,121 @@ SELECT
     FROM Employee e
     INNER JOIN Department d
     ON e.dept_id = d.dept_id;
+
+    
    SELECT
     e.emp_name,
     d.dept_name
     FROM Employee e
     LEFT JOIN Department d
     ON e.dept_id = d.dept_id;
+
+
+SELECT
+   e.emp_name,
+   d.dept_name
+   FROM Employee e
+   RIGHT JOIN Department d
+   ON e.dept_id= d.dept_id;
+
+
+ SELECT 
+   e.emp_name,
+   d.dept_name
+   FROM Employee e
+   LEFT JOIN Department d
+   ON e.dept_id=d.dept_id
+   UNION
+   SELECT 
+    e.emp_name,
+    d.dept_name
+    FROM Employee e
+    RIGHT JOIN Department d
+    ON e.dept_id=d.dept_id;
+
+
+ SELECT emp_name, salary
+ FROM Employee
+ WHERE salary > (
+ SELECT AVG(salary)
+ FROM Employee
+ );
+
+
+ SELECT emp_name, salary
+   FROM Employee
+   WHERE salary > (
+   SELECT MIN(salary)
+   FROM Employee
+   );
+
+
+ SELECT emp_name,dept_id
+ FROM Employee 
+ WHERE dept_id IN(
+ SELECT dept_id
+ FROM Department
+ WHERE Dept_name IN('IT','HR')
+ );
+
+
+ SELECT emp_name
+ FROM Employee
+ WHERE dept_id IN( 
+ SELECT dept_id
+ FROM Department
+ WHERE location IN ('Bangalore', 'Hyderabad')
+ );
+
+
+ SELECT emp_name,salary
+ FROM Employee 
+ WHERE salary>ANY(
+   SELECT salary
+   FROM Employee 
+   WHERE dept_id=2
+   );
+
+
+ SELECT dept_name
+ FROM Department d
+ WHERE EXISTS (
+ SELECT * 
+ FROM Employee e 
+ WHERE e.dept_id=d.dept_id
+ );
+
+
+ SELECT 
+ e.emp_name,
+ e.salary,
+ e.dept_id
+ FROM Employee e 
+ WHERE e.salary > (
+ SELECT AVG(e2.salary)
+ FROM Employee e2
+ WHERE e2.dept_id = e.dept_id
+ );
+
+
+ SELECT *
+ FROM (
+     SELECT 
+       dept_id,
+       AVG(salary) AS avg_salary
+       FROM Employee 
+        GROUP BY dept_id
+        ) AS DepartmentSalary
+        WHERE avg_salary > 60000;
+
+
+ SELECT 
+     emp_name,
+      salary,
+      (SELECT AVG(salary) FROM Employee) AS company_avg_salary
+ FROM Employee;
+       
+       
+
+
+
