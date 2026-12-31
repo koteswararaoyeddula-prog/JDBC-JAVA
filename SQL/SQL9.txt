@@ -62,7 +62,7 @@
 	 SELECT *FROM STUDENT;
     
  SELECT 
-             -- s.student_name,
+              s.student_name,
              d.dept_name
              FROM Student s
              JOIN Department d
